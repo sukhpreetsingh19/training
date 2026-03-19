@@ -8,10 +8,10 @@ class Book(models.Model):
     name = models.CharField(_("Name"), max_length=50)
     publisher = models.CharField(_("Publisher"), max_length=50)
     price = models.FloatField(_("price"))
-    title = models.TextField(_("Title"), null=True, blank=True)
-    subtitle = models.TextField(_("Subtitle"), null=True, blank=True)
-    isbn = models.CharField(_("ISBN"), max_length=13, validators=[MinLengthValidator(10), MaxLengthValidator(13)], null=True, blank=True)
-    description = models.TextField(_("Description"), null=True, blank=True)
+    title = models.TextField(_("Title"), blank=True, default="")
+    subtitle = models.TextField(_("Subtitle"), blank=True, default="")
+    isbn = models.CharField(_("ISBN"), max_length=13, validators=[MinLengthValidator(10), MaxLengthValidator(13)], blank=True, default="")
+    description = models.TextField(_("Description"), blank=True, default="")
     
     class Meta:
         db_table = "book"
